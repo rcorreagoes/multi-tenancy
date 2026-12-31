@@ -32,7 +32,7 @@ Usuário em várias empresas, papéis/permissões, refresh token, edição/exclu
 - `Domain`: Empresa, Usuario, Produto, regras, interfaces de repositório
 - `Application`: casos de uso
 - `Infrastructure`: DbContext global e DbContext de tenant, migrations, JWT, hash de senha
-- `Api`: endpoints, Swagger, resolução do tenant pelo token
+- `Api`: endpoints, Scalar, resolução do tenant pelo token
 - `Tests`: inclui prova de que a empresa A não vê produtos da B
 
 ## Restrições e decisões

@@ -1,9 +1,9 @@
-using Microsoft.OpenApi;
 using MultiTenancy.Api;
 using MultiTenancy.Api.Endpoints;
 using MultiTenancy.Application;
 using MultiTenancy.Application.Comum;
 using MultiTenancy.Infrastructure;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,21 +15,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<TratadorDeErros>();
 
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(o =>
-{
-    o.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-    {
-        Type = SecuritySchemeType.Http,
-        Scheme = "bearer",
-        BearerFormat = "JWT",
-        Description = "Cole aqui o token devolvido por /auth/login."
-    });
-    o.AddSecurityRequirement(doc => new OpenApiSecurityRequirement
-    {
-        [new OpenApiSecuritySchemeReference("Bearer", doc)] = []
-    });
-});
+builder.Services.AddOpenApi(o => o.AddAutenticacaoBearer());
 
 var app = builder.Build();
 
@@ -40,8 +26,8 @@ app.UseAuthorization();
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    app.MapOpenApi();
+    app.MapScalarApiReference(o => o.AddPreferredSecuritySchemes(OpenApiBearer.Esquema));
 }
 
 app.MapEmpresas();

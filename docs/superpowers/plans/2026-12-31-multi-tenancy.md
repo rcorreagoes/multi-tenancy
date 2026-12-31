@@ -2,7 +2,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-31-multi-tenancy-design.md`
 **Execução:** direta, na mesma sessão.
-**Stack:** .NET 11, EF Core 11 + Npgsql, JWT, Swashbuckle, xUnit v3, Testcontainers.
+**Stack:** .NET 11, EF Core 11 + Npgsql, JWT, Scalar, xUnit v3, Testcontainers.
 
 ## Decisões
 - Schema = `empresa_{guid sem hífens}`, derivado do id da empresa. O token leva só `empresa_id`.
@@ -17,7 +17,7 @@
 - [x] 2. Domain + testes de unidade
 - [x] 3. Application (casos de uso e portas)
 - [x] 4. Infrastructure (contextos, repositórios, migrations, JWT, hash)
-- [x] 5. Api (endpoints, Swagger, tenant pelo token, erros)
+- [x] 5. Api (endpoints, Scalar, tenant pelo token, erros)
 - [x] 6. Testes de integração com Postgres real
 - [x] 7. README, arquivo `.http` e verificação com a API rodando
 

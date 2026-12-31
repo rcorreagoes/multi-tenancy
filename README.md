@@ -16,7 +16,7 @@ docker compose up -d --wait
 dotnet run --project src/MultiTenancy.Api
 ```
 
-Swagger: http://localhost:5080/swagger. Há um roteiro pronto em `requests.http`.
+Scalar: http://localhost:5080/scalar. Faça login, copie o `token` e cole em *Authentication*. Há um roteiro pronto em `requests.http`.
 
 Testes (exigem Docker; usam um Postgres descartável): `dotnet test`
 
