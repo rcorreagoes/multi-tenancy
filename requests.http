@@ -1,0 +1,47 @@
+@host = http://localhost:5080
+
+### 1. Criar empresa (cria também o schema)
+# @name empresa
+POST {{host}}/empresas
+Content-Type: application/json
+
+{ "nome": "Padaria" }
+
+### 2. Cadastrar usuário na empresa
+POST {{host}}/usuarios
+Content-Type: application/json
+
+{ "nome": "Ana", "email": "ana@padaria.com", "senha": "senha-segura", "empresaId": "{{empresa.response.body.$.id}}" }
+
+### 3. Login
+# @name login
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "email": "ana@padaria.com", "senha": "senha-segura" }
+
+### 4. Filtrar usuários (todas as empresas)
+GET {{host}}/usuarios?nome=ana
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 5. Criar produto no schema da empresa logada
+POST {{host}}/produtos
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{ "nome": "Pão francês" }
+
+### 6. Listar produtos
+GET {{host}}/produtos
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 7. Alterar produto
+PUT {{host}}/produtos/1
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{ "nome": "Pão integral" }
+
+### 8. Excluir produto
+DELETE {{host}}/produtos/1
+Authorization: Bearer {{login.response.body.$.token}}
